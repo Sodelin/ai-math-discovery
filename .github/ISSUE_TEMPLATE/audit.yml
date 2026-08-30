@@ -1,0 +1,38 @@
+name: Audit or prior-art challenge
+description: Report a gap, counterexample, overclaim, or earlier theorem.
+title: "[Audit]: "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Challenge type
+      options:
+        - Proof gap
+        - Counterexample
+        - Prior-art collision
+        - Scope or wording overclaim
+        - Verification failure
+        - Generalization or stronger theorem
+    validations:
+      required: true
+  - type: input
+    id: claim_id
+    attributes:
+      label: Claim ID
+      placeholder: PEF-002
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Give a minimal counterexample, exact proof step, command output, or primary-source theorem reference.
+    validations:
+      required: true
+  - type: textarea
+    id: consequence
+    attributes:
+      label: Recommended disposition
+      description: Explain whether the claim should be repaired, weakened, marked known, or killed.
+    validations:
+      required: true

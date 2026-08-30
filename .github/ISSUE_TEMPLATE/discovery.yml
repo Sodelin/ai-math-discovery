@@ -1,0 +1,52 @@
+name: New discovery candidate
+description: Propose an exact mathematical claim with proof and provenance.
+title: "[Discovery]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A discovery is welcome from a human, an AI system, or a mixed team. Precision and provenance matter more than origin.
+  - type: input
+    id: claim
+    attributes:
+      label: One-sentence claim
+      description: State the exact mathematical contribution without motivation or hype.
+    validations:
+      required: true
+  - type: textarea
+    id: definitions
+    attributes:
+      label: Definitions and hypotheses
+      description: Define every nonstandard object and quantify every parameter.
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof or proof obligations
+      description: Give the proof, or list the exact steps still open.
+    validations:
+      required: true
+  - type: textarea
+    id: prior_art
+    attributes:
+      label: Closest prior art
+      description: Link primary sources and state precisely what remains different.
+    validations:
+      required: true
+  - type: textarea
+    id: falsification
+    attributes:
+      label: Counterexample pressure
+      description: List edge cases, failed variants, and computational checks already attempted.
+    validations:
+      required: true
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Submission checks
+      options:
+        - label: I have separated known ingredients from the proposed new claim.
+          required: true
+        - label: I understand that a negative search result is not proof of novelty.
+          required: true
