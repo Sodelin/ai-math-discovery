@@ -2,7 +2,10 @@
 
 ## Audit outcome
 
-The theorem packet passed three independent AI proof audits and finite exhaustive checks. Its mathematical status is `candidate`, not `verified`, because no external specialist has yet reviewed the proof or priority claim.
+The theorem packet passed three blind AI proof lanes and finite exhaustive
+checks.  Those lanes are not independent expert review.  Its mathematical
+status is `candidate`, not `verified`, because no external specialist has yet
+reviewed the proof or priority claim.
 
 ## How the direction changed
 
@@ -20,11 +23,12 @@ The second failure exposed the live question: how much phase information can ide
 |---|---|
 | Count of all compatible maps on \(X_r\) | confirmed digitwise |
 | Count of zero-fixing compatible maps | confirmed digitwise |
-| Characterization and count of \(K_E\) | confirmed independently |
+| Characterization, direct-product structure, and count of every \(K_{E_k}\) | confirmed by three blind lanes |
+| Strict filtration and decrement law | confirmed algebraically and in all depths of the mod-8 regression |
 | Every selected phase map is nonconstant | confirmed by image-size argument |
 | Every marked return is \(E\) | confirmed by two-sided absorption |
 | Translation-gauge separation | confirmed; the \(r\ge2\) hypothesis is essential in the last step |
-| Full-gauge orbit lower bound | confirmed by orbit-size counting |
+| Centralizer size and full-gauge orbit lower bound | confirmed from rooted-tree sections and return conjugacy |
 | Asymptotic positivity condition | confirmed from exact logarithms |
 | Realizability above a compatible quotient cycle | confirmed; arbitrary abstract cycle lengths are not assumed |
 | Reversible holonomy baseline | confirmed and marked as standard |
@@ -36,13 +40,20 @@ Run:
 
 ```bash
 python verification/check_phase_fiber.py
+python verification/check_spectrum_recursive.py
 python verification/check_repository.py
 ```
 
 The phase checker exhaustively verifies:
 
 - compatible-map and \(K_E\) counts for \((p,r)=(2,2)\);
+- every retained depth, identity-fiber count, strict decrement, and two-phase
+  translation separation for \((p,r)=(2,3)\);
+- a separately implemented recursive-tree generator reproduces the
+  \((256,16,1)\) identity-fiber spectrum;
 - all \(3^3=27\) normalized four-phase portraits have return \(E\) and distinct translation-gauge-plus-rotation orbits;
+- the same 27 portraits form exactly 14 full compatible-gauge classes, while
+  the proved centralizer bound guarantees at least 2;
 - the mod-8 pair has identical marked returns and nonisomorphic functional graphs;
 - a small invertible identity-return witness survives representative-translation gauge.
 
@@ -60,10 +71,15 @@ Finite checks do not prove the general theorem. They are regression tests for de
 
 ## Known weak points inviting review
 
-1. The absorbing-retraction skeleton may have an established name in transformation-semigroup theory.
-2. The full-gauge lower bound is intentionally coarse; orbit stabilizers could yield a stronger exact count.
-3. Other natural gauges—affine, analytic, or arbitrary set bijections—may create different boundaries.
-4. The most useful next theorem would classify which coarse dynamical properties factor through return data despite phase erasure.
+1. The general centralizer and zero-subsemigroup skeleton is established; a
+   specialist may still recognize the compatible-tree spectrum as a routine
+   corollary of a stronger theorem not found in the search.
+2. The full-gauge lower bound uses the exact retraction centralizer as an orbit
+   upper bound, but it is not an exact orbit classification.
+3. Other natural gauges—affine, analytic, or arbitrary set bijections—may
+   create different boundaries.
+4. The most useful next theorem would classify which coarse dynamical
+   properties factor through return data despite phase erasure.
 
 ## Reproducibility record
 

@@ -4,6 +4,9 @@
 
 | Source | Established content used here | Boundary with AI-MATH-0001 |
 |---|---|---|
+| [Araújo--Konieczny, *Semigroups of transformations preserving an equivalence relation and a cross-section*](https://doi.org/10.1081/AGB-120029913) | Transformations preserving a retraction's kernel partition and cross-section form the centralizer of that idempotent. | This is the abstract centralizer envelope for \(E_k\); we do not claim it. |
+| [André--Araújo--Konieczny, *Regular centralizers of idempotent transformations*](https://doi.org/10.1007/s00233-010-9274-6) | Structural and idempotent-generation results for regular centralizers of idempotent transformations. | We use centralizer language but do not claim the general theory. |
+| [Maddox, *Semigroups uniquely determined by one-sided identity and zero sets*](https://arxiv.org/abs/2410.23473) | For an idempotent \(e\), the elements satisfying \(ae=ea=e\) form the maximum subsemigroup containing \(e\) as a two-sided zero. | PEF-001 is known; novelty is not attached to the abstract zero fiber. |
 | [Anashin, *Ergodic Transformations of the Space of p-adic Integers*](https://arxiv.org/abs/math/0602083) | Compatible maps are exactly the 1-Lipschitz maps preserving all congruences; finite residue maps encode p-adic dynamics. | We do not claim the compatible-map model. |
 | [Grigorchuk–Savchuk, *Solenoid Maps, Automatic Sequences, Van Der Put Series, and Mealy-Moore Automata*](https://arxiv.org/abs/2006.02316) | Endomorphisms of a rooted regular tree correspond to 1-Lipschitz maps; tree automorphisms are p-adic isometries. | We do not claim the rooted-tree interpretation or section language. |
 | [Ahmed–Savchuk, *Endomorphisms of regular rooted trees induced by polynomials*](https://arxiv.org/abs/1711.06735) | Polynomial tree sections remain polynomial of the same degree, with an explicit Taylor-type section formula. | The finite Hasse profile in PEF-006 is a truncation corollary, not the discovery. |
@@ -15,17 +18,31 @@
 
 The potentially new content is the combination of:
 
-1. the explicit low-digit retraction \(E\) and exact bi-stabilizer count \(|K_E|=p^{S_r-pr}\);
-2. an all-nonconstant family in which **every marked return is the same nonconstant map**;
-3. exact pairwise separation under the translation gauge forced by residue-representative changes;
-4. a quantitative lower bound that survives quotient by the full compatible-bijection gauge in explicit realizable regimes;
-5. the resulting reversible/full-gauge versus irreversible phase-information boundary.
+1. the monoid decomposition
+   \(K_{E_k}\cong\operatorname{Comp}_0(X_{r-k})^{p^k}\) inside the
+   compatible rooted-tree centralizer;
+2. the exact filtration, exponent
+   \(H_{p,r}(k)=p^k(S_{r-k}-(r-k))\), and decrement law;
+3. an all-nonconstant family in which **every marked return is the same
+   nonconstant map**;
+4. exact pairwise separation under the translation gauge forced by
+   residue-representative changes;
+5. a centralizer-aware lower bound under arbitrary compatible phase gauges;
+6. the resulting resolution-versus-erasure spectrum.
 
-The abstract absorbing-retraction lemma is elementary and may well be folklore. The novelty claim is not “a new holonomy theory”; it is the explicit finite compatible-map fiber theorem and count.
+The abstract zero-fiber lemma is established semigroup theory.  The novelty
+claim is not “a new holonomy theory” or “a new idempotent centralizer”; it is
+the compatible rooted-tree identity-fiber spectrum and its return-product
+consequences.
 
 ## Search strategy and result
 
-Searches covered p-adic return maps, rooted-tree sections and states, automaton functions, cycle products in wreath products, singular wreath products, transformation monoids, and information/counting formulations. These searches found the ingredients above but no source matching the fixed-nonconstant-return p-adic count or its full-gauge lower bound.
+Searches covered p-adic return maps, rooted-tree sections and states, automaton
+functions, idempotent centralizers, one-sided zero sets, cycle products in
+wreath products, singular wreath products, transformation monoids, and
+information/counting formulations. These searches found the ingredients above
+but no source matching the compatible-tree filtration/count together with the
+fixed-nonconstant-return family and centralizer-aware gauge bound.
 
 That negative search result has only moderate evidentiary value. A specialist in finite transformation monoids, self-similar groups, or p-adic dynamics may know a theorem that subsumes the construction. The packet remains `candidate` until that review occurs.
 

@@ -6,7 +6,7 @@ The repository is built around a simple rule: a result is not interesting becaus
 
 ## First live discovery
 
-**[AI-MATH-0001: Return maps can erase exponential phase information](discoveries/AI-MATH-0001/README.md)**
+**[AI-MATH-0001: The phase-erasure spectrum](discoveries/AI-MATH-0001/README.md)**
 
 For compatible finite dynamical systems, a full circuit around a coarse cycle produces a return map. Return maps are powerful compression devices, but when is that compression lossless?
 
@@ -14,17 +14,32 @@ AI-MATH-0001 identifies a sharp boundary:
 
 - with invertible phase maps and arbitrary compatible coordinate changes, return holonomy is complete;
 - with only the coordinate shifts actually induced by changing residue representatives, even invertible systems retain hidden phase information;
-- once noninvertibility is allowed, one fixed **nonconstant** return map can hide exponentially many inequivalent phase systems, including systems with nonisomorphic functional graphs.
+- once noninvertibility is allowed, every retained digit depth admits an exact,
+  strictly decreasing spectrum of hidden phase systems behind one fixed
+  **nonconstant** return map;
+- the lower bound survives arbitrary compatible phase coordinates, with an
+  exact denominator given by the centralizer of the truncation retraction.
 
-The main contribution is an explicit equal-return fiber theorem and count. Rooted-tree sections, return maps, and polynomial section formulas are prior art and are credited as such.
+The candidate contribution is the compatible rooted-tree identity-fiber
+decomposition, its exact multiscale filtration and decrement law, and the
+resulting equal-return phase-family bounds.  Idempotent centralizers,
+rooted-tree sections, return maps, and polynomial section formulas are prior
+art and are credited as such.
 
 ## Repository map
 
 - [Discovery index](DISCOVERY_INDEX.md)
 - [Theorem and proofs](discoveries/AI-MATH-0001/THEOREM.md)
+- [Machine-readable claim states](discoveries/AI-MATH-0001/CLAIMS.json)
 - [Prior-art boundary](discoveries/AI-MATH-0001/PRIOR_ART.md)
 - [Hostile audit](discoveries/AI-MATH-0001/AUDIT.md)
+- [Candidate preprint](papers/phase-erasure-spectrum/MANUSCRIPT.md)
+- [Rendered review PDF](output/pdf/phase-erasure-spectrum.pdf)
+- [Submission gate](papers/phase-erasure-spectrum/SUBMISSION_CHECKLIST.md)
 - [Executable checker](verification/check_phase_fiber.py)
+- [Independent recursive checker](verification/check_spectrum_recursive.py)
+- [Unified research program](research-programs/PROPERTY_AWARE_FIBERED_CERTIFICATES.md)
+- [Governed Zotero staging status](archive/zotero/README.md)
 - [Killed ideas](killed/README.md)
 - [How to contribute](CONTRIBUTING.md)
 - [Discovery packet template](templates/DISCOVERY.md)
@@ -39,7 +54,10 @@ The main contribution is an explicit equal-return fiber theorem and count. Roote
 | `killed` | False, overstated, or not new enough to remain a live discovery. |
 | `open` | A precise conjecture or problem, not a theorem. |
 
-AI-MATH-0001 is **candidate**: three independent AI audits checked the argument and the executable finite cases pass. The novelty search found no matching quantitative equal-return theorem, but absence from a search is not proof of priority.
+AI-MATH-0001 is **candidate**: three blind AI lanes checked the argument and
+the executable finite cases pass.  This is not independent expert review.  A
+targeted search found no matching compatible-tree spectrum theorem, but
+absence from a search is not proof of priority.
 
 ## Method
 

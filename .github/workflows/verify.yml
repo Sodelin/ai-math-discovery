@@ -17,5 +17,7 @@ jobs:
           python-version: "3.12"
       - name: Check phase-fiber finite cases
         run: python verification/check_phase_fiber.py
+      - name: Check spectrum with independent tree recursion
+        run: python verification/check_spectrum_recursive.py
       - name: Check repository structure and links
         run: python verification/check_repository.py

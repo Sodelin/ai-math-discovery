@@ -1,4 +1,4 @@
-# AI-MATH-0001: Return maps can erase exponential phase information
+# AI-MATH-0001: The phase-erasure spectrum
 
 **Status:** `candidate`  
 **Area:** finite dynamics, p-adic dynamics, rooted-tree endomorphisms, transformation monoids  
@@ -7,13 +7,20 @@
 
 ## One-sentence claim
 
-Above a finite compatible cycle, one fixed nonconstant return map can have an explicitly constructed, exponentially large family of inequivalent phase-resolved dynamical systems—even when every phase map is nonconstant and even after quotienting by broad compatible coordinate changes.
+For every retained depth \(1\le k<r\), the truncation return \(E_k\) has an
+exact compatible rooted-tree identity fiber of size \(p^{H_{p,r}(k)}\), and
+that fiber yields explicitly counted all-nonconstant phase portraits with the
+same marked returns even after arbitrary compatible coordinate changes.
 
 ## Why this matters
 
 A return map samples a system once per circuit. It is often treated as the complete local object near a cycle. That is safe for invertible phase maps if arbitrary compatible coordinates are allowed: the return conjugacy class is ordinary holonomy and classifies the phase system.
 
-The theorem locates the failure boundary. Noninvertible phase maps can carry an exponential amount of information that every marked return map erases. The smallest displayed pair already has the same returns but nonisomorphic functional graphs.
+The theorem locates the failure boundary and quantifies it at every resolution.
+Noninvertible phase maps can carry an exponential amount of information that
+every marked return map erases.  The hidden exponent has an exact decrement
+when one more digit is retained.  The smallest displayed pair already has the
+same returns but nonisomorphic functional graphs.
 
 For proof and verification systems, the design lesson is precise:
 
@@ -25,47 +32,64 @@ This is **not** a claim that return maps cannot decide a particular coarse prope
 
 ## The result at a glance
 
-Put
+Put, for \(1\le k<r\),
 
 \[
 X_r=\mathbb Z/p^r\mathbb Z,\qquad
-S_r=\sum_{j=1}^{r}p^j,
+E_k(x)=x\bmod p^k,
 \]
 
-and let \(E(x)=x\bmod p\) be the low-digit projection. There is a monoid \(K_E\) of compatible maps satisfying \(AE=EA=E\), with exact size
+and let \(K_{E_k}\) contain the compatible maps satisfying
+\(AE_k=E_kA=E_k\).  With \(d=r-k\) and
+\(S_d=\sum_{j=1}^d p^j\), there is a monoid isomorphism
 
 \[
-|K_E|=p^{S_r-pr}.
+K_{E_k}\cong \operatorname{Comp}_0(X_d)^{p^k},
+\qquad
+|K_{E_k}|=p^{H_{p,r}(k)},
+\qquad
+H_{p,r}(k)=p^k(S_d-d).
 \]
 
-For an \(\ell\)-phase cycle, fix one phase map to be \(E\) and choose every other map from \(K_E\setminus\{E\}\). Then:
+For an \(\ell\)-phase cycle, fix one phase map to be \(E_k\) and choose every
+other map from \(K_{E_k}\setminus\{E_k\}\). Then:
 
 - every phase map is nonconstant;
-- every cyclically marked return map equals the same nonconstant map \(E\);
+- every cyclically marked return map equals the same nonconstant map \(E_k\);
 - all
   \[
-  \boxed{\left(p^{S_r-pr}-1\right)^{\ell-1}}
+  \boxed{\left(p^{H_{p,r}(k)}-1\right)^{\ell-1}}
   \]
   portraits are inequivalent under the translations induced by changing residue representatives, even after cyclic re-pointing.
 
-The phenomenon is not merely a translation-coordinate artifact. If \(G_{p,r}\) is the full group of compatible bijections of \(X_r\), the family meets at least
+These identity fibers form a strict filtration ending in the identity, with
+
+\[
+H_{p,r}(k)-H_{p,r}(k+1)=p^k(p-1)(r-k).
+\]
+
+The phenomenon is not merely a translation-coordinate artifact. If
+\(C_{p,r}(k)\) is the centralizer of \(E_k\) in the full compatible-bijection
+group, the normalized family meets at least
 
 \[
 \boxed{
 \left\lceil
-\frac{\left(p^{S_r-pr}-1\right)^{\ell-1}}
-{\ell\,|G_{p,r}|^\ell}
+\frac{\left(p^{H_{p,r}(k)}-1\right)^{\ell-1}}
+{|C_{p,r}(k)|^\ell}
 \right\rceil
 }
 \]
 
-full-gauge classes, where
+full-gauge classes, where \(d=r-k\), \(N_j=(p^j-1)/(p-1)\), and
 
 \[
-|G_{p,r}|=(p!)^{(p^r-1)/(p-1)}.
+|C_{p,r}(k)|
+=(p!)^{N_k}\left(\frac{(p!)^{N_d}}{p^d}\right)^{p^k}.
 \]
 
-This remains exponentially large in \(p^r\) for realizable cycles such as \(\ell=4\) when \(p=2\), and \(\ell=p\) when \(p\ge3\).
+It grows exponentially with \(\ell\) for every valid \(p,r,k\), and remains
+exponential in \(p^r\) in the depth-asymptotic regimes stated in the theorem.
 
 ## A concrete mod-8 witness
 
@@ -99,11 +123,18 @@ The checker reconstructs this example rather than trusting the lists.
 | PEF-004 | Reversible full-gauge completeness and restricted-gauge residual count | proved; reversible baseline is standard |
 | PEF-005 | Every constructed portrait is realizable above an existing compatible quotient cycle | proved; finite construction checked |
 | PEF-006 | Bounded-degree polynomial phase sections admit short finite Hasse profiles | checked; known corollary, not claimed new |
+| PEF-007 | Exact multiscale identity-fiber decomposition, filtration, decrement law, and centralizer-aware return-family bound | proved; three blind AI audits and exhaustive finite regression checks; external review open |
 
 See the [complete theorem and proof](THEOREM.md), [prior-art boundary](PRIOR_ART.md), [hostile audit](AUDIT.md), and [checker](../../verification/check_phase_fiber.py).
 
 ## Honest novelty statement
 
-Rooted-tree sections, return maps, wreath-product holonomy, and polynomial section formulas are established mathematics. The candidate contribution is narrower: the explicit equal-**nonconstant**-return construction, its exact p-adic count, its separation under representative translations, its surviving lower bound under full compatible gauge, and the resulting reversible/irreversible information boundary.
+Idempotent centralizers, zero subsemigroups, rooted-tree sections, return maps,
+wreath-product holonomy, and polynomial section formulas are established
+mathematics.  The candidate contribution is narrower: the direct-product
+decomposition of the compatible rooted-tree identity fiber at every truncation
+depth, its exact filtration and decrement, the equal-**nonconstant**-return
+construction, exact translation separation, and the centralizer-aware
+full-gauge lower bound.
 
 A targeted search found no source stating that combined theorem. That is evidence for external review, not proof of priority.
