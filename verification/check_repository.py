@@ -46,6 +46,16 @@ CLAIM_IDS = [
     "PEF-006",
     "PEF-007",
 ]
+AOG_CLAIM_IDS = {
+    "CollatzWork.ArithmeticOrbitGeometry.DyadicOddAffine.contact_pullback_iff",
+    "CollatzWork.ArithmeticOrbitGeometry.DyadicOddAffine.exactContact_pullback_iff",
+    "CollatzWork.ArithmeticOrbitGeometry.OddCenter.contact_switch",
+    "CollatzWork.ArithmeticOrbitGeometry.OddCenter.unitCenter_contact_recharge_family",
+    "CollatzWork.ArithmeticOrbitGeometry.OddCenter.unitCenter_contact_not_stepwise_nonincreasing",
+    "CollatzWork.ArithmeticOrbitGeometry.OddCenter.recharge_contact_transport_explained",
+    "CollatzWork.ArithmeticOrbitGeometry.OddCenter.contactAtLeast_one_iff_parity",
+    "CollatzWork.ArithmeticOrbitGeometry.OddCenter.fixedCenter_contact_not_stepwise_nonincreasing",
+}
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
 
@@ -95,10 +105,33 @@ def main():
             entries = evidence.get("entries", [])
             if not entries:
                 failures.append("cross-project evidence must contain an entry")
+            recorded_aog_claims = set()
             for entry in entries:
                 command = entry.get("build_command", "")
                 if not command.startswith("lake build "):
                     failures.append("cross-project Lean evidence lacks exact build command")
+                report = entry.get("build_report", {})
+                if report.get("status") != "passed":
+                    failures.append("cross-project Lean evidence lacks a passing build record")
+                if report.get("sorry_ax") is not False:
+                    failures.append("cross-project Lean evidence must explicitly exclude sorryAx")
+                unexpected_axioms = set(report.get("printed_axioms", [])) - {
+                    "propext",
+                    "Quot.sound",
+                }
+                if unexpected_axioms:
+                    failures.append(
+                        "cross-project Lean evidence records unexpected axioms: "
+                        + ", ".join(sorted(unexpected_axioms))
+                    )
+                for claims in entry.get("claim_groups", {}).values():
+                    recorded_aog_claims.update(claims)
+            missing_aog_claims = AOG_CLAIM_IDS - recorded_aog_claims
+            if missing_aog_claims:
+                failures.append(
+                    "cross-project evidence is missing stable AOG claims: "
+                    + ", ".join(sorted(missing_aog_claims))
+                )
 
     for markdown in ROOT.rglob("*.md"):
         text = markdown.read_text(encoding="utf-8")
@@ -122,7 +155,11 @@ def main():
             print(f"FAIL: {failure}", file=sys.stderr)
         raise SystemExit(1)
 
-    print(f"PASS repository structure ({len(REQUIRED)} required files, {len(CLAIM_IDS)} claim IDs)")
+    print(
+        "PASS repository structure "
+        f"({len(REQUIRED)} required files, {len(CLAIM_IDS)} primary claim IDs, "
+        f"{len(AOG_CLAIM_IDS)} stable AOG claim IDs)"
+    )
 
 
 if __name__ == "__main__":
