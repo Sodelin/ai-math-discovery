@@ -31,6 +31,7 @@ REQUIRED = [
     "killed/README.md",
     "research-programs/README.md",
     "research-programs/PROPERTY_AWARE_FIBERED_CERTIFICATES.md",
+    "research-programs/CROSS_PROJECT_EVIDENCE.json",
     ".github/ISSUE_TEMPLATE/discovery.yml",
     ".github/ISSUE_TEMPLATE/audit.yml",
     ".github/workflows/verify.yml",
@@ -83,6 +84,21 @@ def main():
                         failures.append("claim registry must split PEF-004a/PEF-004b")
                 elif claim_id not in registered:
                     failures.append(f"claim ID absent from claim registry: {claim_id}")
+
+    evidence_path = ROOT / "research-programs/CROSS_PROJECT_EVIDENCE.json"
+    if evidence_path.is_file():
+        try:
+            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError) as error:
+            failures.append(f"invalid cross-project evidence JSON: {error}")
+        else:
+            entries = evidence.get("entries", [])
+            if not entries:
+                failures.append("cross-project evidence must contain an entry")
+            for entry in entries:
+                command = entry.get("build_command", "")
+                if not command.startswith("lake build "):
+                    failures.append("cross-project Lean evidence lacks exact build command")
 
     for markdown in ROOT.rglob("*.md"):
         text = markdown.read_text(encoding="utf-8")

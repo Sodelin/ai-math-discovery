@@ -52,7 +52,7 @@ progress.
 | Ranked-graph soundness (RG-SOUND-001) | exactness + progress | Exact entry coverage, exact coalescence progress, and a decreasing well-founded rank imply convergence. | No globally valid Collatz rank is known. |
 | Hard-return observation obstruction (RG-RANK-OBS-001) | progress | A rank on the current hard-return system cannot factor only through the finite `(label,Q)` shadow. | Ranks using phase, carry, history, or an unbounded fiber remain open. |
 | Finite-sensor and finite-complexity candidates (H-FCS/L15) | observation + progress | Several fixed finite sensor and bounded-horizon certificate architectures fail on exact positive shadows. | External specialist review and formalization are still required for the working candidates. |
-| Arithmetic Orbit Geometry (AOG) | exactness architecture | Exact guarded charts and trajectory spans retain an unbounded arithmetic fiber; its algebraic core is checkable. | There is no property-specific compression theorem or global trace certificate. |
+| Arithmetic Orbit Geometry (AOG) | exactness + observation transport + a progress falsifier | Lean proves exact dyadic contact pullback when the center is transported. A parametric genuine Collatz family raises fixed-unit-center contact from zero to any prescribed finite depth in one once-accelerated step, proving that fixed-center contact is not a stepwise nonincreasing rank. | There is no property-specific compression theorem or global trace certificate. The exact theorem names and build target are frozen in `CROSS_PROJECT_EVIDENCE.json`; canonical Collatz publication is separate. |
 | Classical Collatz phase-language saturation | observation sanity check | Every finite accelerated valuation word occurs; even after a fixed hard-return prefix, every finite suffix occurs. An autonomous phase predictor therefore cannot have finitely many states. | This is largely classical full-shift/parity-vector theory and is not a termination obstruction. |
 
 The Collatz statements above are maintained and audited in
@@ -75,6 +75,11 @@ A successful result must therefore do all of the following:
 - prove a target-specific adequacy theorem for that erasure;
 - expose, rather than assume, the final well-founded trace;
 - survive known shadow-cycle, finite-sensor, and bounded-horizon falsifiers.
+
+The formal contact result sharpens the last point: covariance after moving the
+center is an exactness theorem, whereas failure at a fixed center is a progress
+obstruction.  Neither fact supplies observation adequacy.  Conflating those
+three roles would reproduce the gap this framework is meant to expose.
 
 ## A hard-prefix sanity check
 

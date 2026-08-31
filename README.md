@@ -39,6 +39,7 @@ art and are credited as such.
 - [Executable checker](verification/check_phase_fiber.py)
 - [Independent recursive checker](verification/check_spectrum_recursive.py)
 - [Unified research program](research-programs/PROPERTY_AWARE_FIBERED_CERTIFICATES.md)
+- [Cross-project theorem evidence](research-programs/CROSS_PROJECT_EVIDENCE.json)
 - [Governed Zotero staging status](archive/zotero/README.md)
 - [Killed ideas](killed/README.md)
 - [How to contribute](CONTRIBUTING.md)
