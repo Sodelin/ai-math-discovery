@@ -2,6 +2,10 @@
 
 This is a release gate, not a claim that the manuscript is ready today.
 
+**Current bounded decision:** `SEEK SPECIALIST REVIEW FIRST`. Semigroup Forum
+is the leading journal fit after that review; arXiv or viXra would be archival
+distribution, not peer review.
+
 ## Blocking items
 
 - [ ] Replace every authorship placeholder with the submitting human
@@ -10,7 +14,8 @@ This is a release gate, not a claim that the manuscript is ready today.
 - [ ] Obtain at least one external specialist review from finite
   transformation semigroups, self-similar groups, or \(p\)-adic dynamics.
 - [ ] Ask the reviewer explicitly whether a general theorem already subsumes
-  the direct-product filtration, decrement law, or centralizer-gauge bound.
+  the direct-product filtration, decrement law, or centralizer-gauge bound,
+  and whether the exact translation-gauge separation is independently useful.
 - [ ] Verify the statements attributed to Araújo–Konieczny, Maddox,
   Grigorchuk–Savchuk, and Ahmed–Savchuk against the cited originals; complete
   journal metadata where available.

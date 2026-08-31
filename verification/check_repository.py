@@ -72,6 +72,21 @@ def main():
             if claim_id not in theorem:
                 failures.append(f"claim ID absent from theorem: {claim_id}")
 
+    for encoding_path in (
+        theorem_path,
+        ROOT / "papers/phase-erasure-spectrum/MANUSCRIPT.md",
+    ):
+        if encoding_path.is_file():
+            encoding_text = encoding_path.read_text(encoding="utf-8")
+            if "any injective standalone binary encoding" in encoding_text:
+                failures.append(
+                    f"unrestricted variable-length encoding claim returned: {encoding_path.relative_to(ROOT)}"
+                )
+            if "prefix-free" not in encoding_text:
+                failures.append(
+                    f"encoding scope lacks prefix-free guard: {encoding_path.relative_to(ROOT)}"
+                )
+
     packet_path = ROOT / "discoveries/AI-MATH-0001/README.md"
     if packet_path.is_file():
         packet = packet_path.read_text(encoding="utf-8")

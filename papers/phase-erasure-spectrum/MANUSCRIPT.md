@@ -1,4 +1,4 @@
-# A Retraction-Centralizer Filtration and Large Return-Product Fibers in Finite Rooted-Tree Endomorphisms
+# A Digit-Retraction Zero-Fiber Filtration and Large Return-Product Fibers in Finite Rooted-Tree Endomorphisms
 
 **Author:** `[AUTHOR NAME — REQUIRED BEFORE SUBMISSION]`<br>
 **Affiliation:** `[AFFILIATION OR "Independent researcher"]`<br>
@@ -9,9 +9,10 @@
 > **Status notice.** This manuscript is a candidate preprint pending external
 > specialist review of both the proof and the priority claim. The abstract
 > semigroup facts used below are established prior art. The candidate
-> contribution is the exact compatible-tree filtration, its enumeration, and
-> the resulting return-product fiber and gauge bounds. This is **not** a proof
-> of the Collatz conjecture.
+> contribution is limited to an explicit digit-retraction specialization,
+> the all-nonconstant equal-return construction, its exact translation-gauge
+> separation, and the resulting centralizer-restricted orbit bound. This is
+> **not** a proof of the Collatz conjecture.
 
 ## Abstract
 
@@ -83,17 +84,19 @@ the remaining \(r-k\) digits. At each retained depth we compute the full
 submonoid on which \(E_k\) acts as a two-sided zero. This produces an exact
 ``phase-erasure spectrum'' indexed by \(k\).
 
-The algebraic shell is not new. Centralizers of idempotent transformations
-and transformation semigroups preserving the kernel and cross-section of a
-retraction have an established theory; Araújo and Konieczny [1] give a
-relevant centralizer framework. Maddox [2] identifies, for an idempotent
+The algebraic shell is not new. Centralizers of idempotent transformations,
+their units and automorphisms, and transformation semigroups preserving the
+kernel and cross-section of a retraction have an established theory; Araújo
+and Konieczny [1,5] give the relevant framework. Maddox [2] identifies, for an idempotent
 \(e\), the set \(\{a:ae=ea=e\}\) as the maximum subsemigroup in which \(e\)
 is a two-sided zero. Likewise, the identification of compatible maps with
 endomorphisms of regular rooted trees and the use of tree sections are
-standard [3,4]. Our candidate contribution begins only after these facts: it
-is the direct-product description and exact size of the zero fibers for the
-specific digit retractions \(E_k\), the strict filtration and decrement law,
-and the return-product consequences under two natural gauges.
+standard [3,4]. In that context, the direct-product description, count,
+decrement law, and compatible-automorphism centralizer below should be read as
+elementary explicit specializations, not independent novelty claims. The
+candidate priority claim is narrower: the all-nonconstant equal-return family,
+its exact separation under residue-representative translations, and the
+centralizer-restricted gauge consequence packaged across observation depths.
 
 The main statements appear in Theorem 4.1 and Theorem 5.2. Section 6 records
 the reversible baseline and a restricted-gauge residual. Section 7 shows that
@@ -185,7 +188,7 @@ novelty claim for Lemma 3.1. The problem addressed next is the exact internal
 structure of \(K_{E_k}\) after restricting the ambient full transformation
 monoid to compatible rooted-tree endomorphisms.
 
-## 4. The retraction-centralizer filtration
+## 4. The digit-retraction zero-fiber filtration
 
 For \(0\le d\le r\), set
 
@@ -209,7 +212,7 @@ H_{p,r}(k)
 =S_r-S_k-p^k(r-k).
 \]
 
-**Theorem 4.1 (retraction-centralizer filtration; candidate contribution).**
+**Theorem 4.1 (digit-retraction zero-fiber filtration; explicit specialization).**
 For \(1\le k\le r\), the following hold.
 
 1. Every \(A\in K_{E_k}\) has a unique section form
@@ -528,10 +531,10 @@ For example, adding one modulo \(p^n\) supplies concrete cycles of length
 ## 8. Information consequence and strict scope
 
 Theorem 5.1 immediately gives a lossless reconstruction bound. Even when all
-marked returns \(E_k\) are supplied as side information, any injective
-standalone binary encoding that reconstructs the phase portrait modulo
-representative translations and cyclic re-pointing needs, in the worst case,
-at least
+marked returns \(E_k\) are supplied as side information, any fixed-length, or
+more generally prefix-free, binary encoding that reconstructs the phase
+portrait modulo representative translations and cyclic re-pointing needs, in
+the worst case, at least
 
 \[
 \left\lceil
@@ -541,9 +544,11 @@ at least
 
 additional bits.
 
-This statement has deliberately narrow quantifiers. It concerns lossless,
-standalone reconstruction of phase-resolved structure. It is **not** a lower
-bound for any of the following:
+This statement has deliberately narrow quantifiers. It concerns lossless
+reconstruction of phase-resolved structure under a fixed-length or
+prefix-free code. Unrestricted variable-length codewords do not satisfy the
+displayed ceiling bound. The result is **not** a lower bound for any of the
+following:
 
 - deciding an arbitrary coarser property;
 - an interactive proof with access to the original phase maps;
@@ -571,10 +576,10 @@ that problem.
 The following boundaries are part of the theorem statement, not merely
 bibliographic caveats.
 
-- Araújo and Konieczny [1] study transformations preserving an equivalence
-  relation and a cross-section, providing the transformation-semigroup
-  framework around centralizers of retractions. We do not claim the general
-  idempotent-centralizer theory.
+- Araújo and Konieczny [1,5] study transformations preserving an equivalence
+  relation and a cross-section, together with units and automorphisms of the
+  resulting idempotent centralizers. We do not claim the general
+  idempotent-centralizer theory or its group-of-units framework.
 - Maddox [2] establishes the maximum two-sided-zero subsemigroup associated
   with an idempotent. We do not claim Lemma 3.1.
 - Grigorchuk and Savchuk [3] develop the correspondence among solenoid maps,
@@ -584,17 +589,17 @@ bibliographic caveats.
   polynomials and their sections. We do not claim the general theory of
   polynomial or finite-state sections.
 
-The candidate priority claim is limited to the conjunction of:
+The decomposition, enumeration, decrement, and centralizer formula are
+elementary specializations of these established tools and are not asserted as
+independent novelties. The candidate priority claim is limited to the
+conjunction of:
 
-1. the exact monoid decomposition
-   \(K_{E_k}\cong\operatorname{Comp}_0(X_{r-k})^{p^k}\) for every retained
-   depth;
-2. the cardinality, strict filtration, and exact decrement law;
-3. the all-nonconstant equal-return family with exact separation under
+1. the explicit digit-retraction zero-fiber specialization and its exact
+   multiscale count;
+2. the all-nonconstant equal-return family with exact separation under
    representative translations;
-4. the exact retraction-centralizer denominator and resulting full-gauge
-   orbit lower bound; and
-5. their interpretation as a resolution-indexed phase-erasure spectrum.
+3. the centralizer-restricted full-gauge orbit consequence; and
+4. their interpretation as a resolution-indexed phase-erasure spectrum.
 
 Searches in transformation semigroups, rooted-tree endomorphisms, automaton
 maps, \(p\)-adic dynamics, singular wreath products, and cyclic-product
@@ -671,3 +676,6 @@ provided to make that assistance auditable.
 4. S. Ahmed and D. Savchuk, “Endomorphisms of regular rooted trees induced by
    polynomials,” arXiv:1711.06735.
    [arXiv:1711.06735](https://arxiv.org/abs/1711.06735).
+5. J. Araújo and J. Konieczny, “Automorphism groups of centralizers of
+   idempotents,” *Journal of Algebra* 269(1), 227–239 (2003).
+   [doi:10.1016/S0021-8693(03)00499-X](https://doi.org/10.1016/S0021-8693(03)00499-X).

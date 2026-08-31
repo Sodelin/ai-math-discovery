@@ -157,7 +157,11 @@ T_{-a}ET_a=E.
 
 For \(r\ge2\) this forces \(a=0\): if \(1\le a<p\), evaluate at \(p-a\). Consequently every \(c_i=0\), and the two tuples agree componentwise. \(\square\)
 
-**Lossless-description corollary.** Any injective standalone binary encoding that reconstructs the phase portrait modulo representative translations and cyclic re-pointing, even when all marked returns \(E\) are supplied as side information, needs in the worst case at least
+**Lossless-description corollary.** Any fixed-length, or more generally
+prefix-free, binary encoding that reconstructs the phase portrait modulo
+representative translations and cyclic re-pointing, even when all marked
+returns \(E\) are supplied as side information, needs in the worst case at
+least
 
 \[
 \left\lceil
@@ -294,9 +298,9 @@ to subtract \(p^{k+1}(S_{d-1}-(d-1))\) from
 \(p^k(S_d-d)\).  The result is (22). \(\square\)
 
 **Multiscale lossless-description corollary.** Even when all marked returns
-\(E_k\) are supplied as side information, reconstructing the phase portrait
-modulo representative translations and cyclic re-pointing requires in the
-worst case at least
+\(E_k\) are supplied as side information, any fixed-length or prefix-free
+binary encoding that reconstructs the phase portrait modulo representative
+translations and cyclic re-pointing requires in the worst case at least
 
 \[
 \left\lceil
@@ -304,7 +308,7 @@ worst case at least
 \right\rceil
 \]
 
-additional bits in any injective standalone binary encoding.
+additional bits.
 
 **Multiscale full-gauge corollary.** Put
 

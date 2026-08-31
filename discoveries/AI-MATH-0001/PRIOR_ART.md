@@ -5,6 +5,7 @@
 | Source | Established content used here | Boundary with AI-MATH-0001 |
 |---|---|---|
 | [Araújo--Konieczny, *Semigroups of transformations preserving an equivalence relation and a cross-section*](https://doi.org/10.1081/AGB-120029913) | Transformations preserving a retraction's kernel partition and cross-section form the centralizer of that idempotent. | This is the abstract centralizer envelope for \(E_k\); we do not claim it. |
+| [Araújo--Konieczny, *Automorphism groups of centralizers of idempotents*](https://doi.org/10.1016/S0021-8693(03)00499-X) | Describes the units inducing automorphisms of an idempotent centralizer. | The compatible-bijection centralizer formula below is an explicit rooted-tree specialization, not a new general units theory. |
 | [André--Araújo--Konieczny, *Regular centralizers of idempotent transformations*](https://doi.org/10.1007/s00233-010-9274-6) | Structural and idempotent-generation results for regular centralizers of idempotent transformations. | We use centralizer language but do not claim the general theory. |
 | [Maddox, *Semigroups uniquely determined by one-sided identity and zero sets*](https://arxiv.org/abs/2410.23473) | For an idempotent \(e\), the elements satisfying \(ae=ea=e\) form the maximum subsemigroup containing \(e\) as a two-sided zero. | PEF-001 is known; novelty is not attached to the abstract zero fiber. |
 | [Anashin, *Ergodic Transformations of the Space of p-adic Integers*](https://arxiv.org/abs/math/0602083) | Compatible maps are exactly the 1-Lipschitz maps preserving all congruences; finite residue maps encode p-adic dynamics. | We do not claim the compatible-map model. |
@@ -14,26 +15,27 @@
 | [Bernhardt–Niemeyer–Rober–Wollenhaupt, *Conjugacy classes and centralisers in wreath products*](https://arxiv.org/abs/2107.04645) | Cycle products and conjugacy data organize invertible wreath products. | PEF-004a is a standard reversible baseline. |
 | [Feng et al., *Presentations for singular wreath products*](https://arxiv.org/abs/1609.02441) | Noninvertible transformation wreath products and idempotent-generated singular structures are established objects. | We do not claim transformation-monoid or singular-wreath language. |
 
-## Candidate contribution
+## Candidate contribution after independent priority audit
 
-The potentially new content is the combination of:
+The zero-fiber decomposition, its count and decrement, and the
+compatible-bijection centralizer are elementary specializations of the
+established machinery above. They are not claimed as independent novelties.
+The potentially new content is the narrower combination of:
 
-1. the monoid decomposition
-   \(K_{E_k}\cong\operatorname{Comp}_0(X_{r-k})^{p^k}\) inside the
-   compatible rooted-tree centralizer;
-2. the exact filtration, exponent
-   \(H_{p,r}(k)=p^k(S_{r-k}-(r-k))\), and decrement law;
-3. an all-nonconstant family in which **every marked return is the same
+1. an all-nonconstant family in which **every marked return is the same
    nonconstant map**;
-4. exact pairwise separation under the translation gauge forced by
+2. exact pairwise separation under the translation gauge forced by
    residue-representative changes;
-5. a centralizer-aware lower bound under arbitrary compatible phase gauges;
-6. the resulting resolution-versus-erasure spectrum.
+3. a centralizer-restricted lower bound under arbitrary compatible phase gauges;
+4. the resulting resolution-versus-erasure spectrum across the explicit
+   digit-retraction zero fibers.
 
-The abstract zero-fiber lemma is established semigroup theory.  The novelty
-claim is not “a new holonomy theory” or “a new idempotent centralizer”; it is
-the compatible rooted-tree identity-fiber spectrum and its return-product
-consequences.
+The abstract zero-fiber lemma is established semigroup theory. The priority
+question is not whether the elementary specialization can be derived, but
+whether the exact translation-gauge application and combined return-fiber
+statement have appeared before. A bounded independent search did not find an
+exact anticipation, but judged the work incremental and in need of specialist
+review before submission.
 
 ## Search strategy and result
 

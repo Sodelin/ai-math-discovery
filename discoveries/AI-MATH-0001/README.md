@@ -17,8 +17,8 @@ same marked returns even after arbitrary compatible coordinate changes.
 A return map samples a system once per circuit. It is often treated as the complete local object near a cycle. That is safe for invertible phase maps if arbitrary compatible coordinates are allowed: the return conjugacy class is ordinary holonomy and classifies the phase system.
 
 The theorem locates the failure boundary and quantifies it at every resolution.
-Noninvertible phase maps can carry an exponential amount of information that
-every marked return map erases.  The hidden exponent has an exact decrement
+Noninvertible phase maps can occupy exponentially many inequivalent classes
+that every marked return map erases.  The hidden exponent has an exact decrement
 when one more digit is retained.  The smallest displayed pair already has the
 same returns but nonisomorphic functional graphs.
 
@@ -129,12 +129,13 @@ See the [complete theorem and proof](THEOREM.md), [prior-art boundary](PRIOR_ART
 
 ## Honest novelty statement
 
-Idempotent centralizers, zero subsemigroups, rooted-tree sections, return maps,
-wreath-product holonomy, and polynomial section formulas are established
-mathematics.  The candidate contribution is narrower: the direct-product
-decomposition of the compatible rooted-tree identity fiber at every truncation
-depth, its exact filtration and decrement, the equal-**nonconstant**-return
-construction, exact translation separation, and the centralizer-aware
-full-gauge lower bound.
+Idempotent centralizers, their units, zero subsemigroups, rooted-tree sections,
+return maps, wreath-product holonomy, and polynomial section formulas are
+established mathematics. The decomposition, enumeration, decrement law, and
+compatible-automorphism centralizer here are elementary explicit
+specializations, not independent novelty claims. The candidate contribution
+is narrower: the equal-**nonconstant**-return construction, exact separation
+under residue-representative translations, and its centralizer-restricted
+full-gauge consequence across the digit-retraction filtration.
 
 A targeted search found no source stating that combined theorem. That is evidence for external review, not proof of priority.

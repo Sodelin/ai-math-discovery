@@ -7,6 +7,16 @@ checks.  Those lanes are not independent expert review.  Its mathematical
 status is `candidate`, not `verified`, because no external specialist has yet
 reviewed the proof or priority claim.
 
+Three additional bounded reviews were run against one frozen packet. The
+proof review found no defect in PEF-001 through PEF-007, but found that the
+lossless-description corollary had incorrectly included unrestricted
+variable-length binary strings; the theorem and manuscript now restrict the
+displayed ceiling bound to fixed-length or prefix-free codes. The prior-art
+review returned `REVISE CLAIMS`: most algebraic components are elementary
+specializations of known idempotent-centralizer and rooted-tree machinery,
+while exact translation-gauge separation remains the strongest plausibly new
+application. The publication review returned `SEEK SPECIALIST REVIEW FIRST`.
+
 ## How the direction changed
 
 The search did not begin with p-adic phase fibers. Three earlier candidates were discarded:
@@ -33,6 +43,7 @@ The second failure exposed the live question: how much phase information can ide
 | Realizability above a compatible quotient cycle | confirmed; arbitrary abstract cycle lengths are not assumed |
 | Reversible holonomy baseline | confirmed and marked as standard |
 | Polynomial cutoff \(K=\min(d,\lceil r/n\rceil)\) | confirmed; restricted to \(F\in\mathbb Z_p[X]\) |
+| Lossless binary-description corollary | corrected after a fourth independent audit: the ceiling bound requires fixed-length or prefix-free codewords; unrestricted variable-length strings were removed from scope |
 
 ## Executable checks
 
@@ -61,10 +72,10 @@ Finite checks do not prove the general theorem. They are regression tests for de
 
 ## Scope guards
 
-- “Exponential” refers to the required lossless auxiliary bit count as a function of depth \(r\), or equivalently to an exponential number of classes in \(p^r\).
+- “Exponential” refers to the required fixed-length or prefix-free lossless auxiliary bit count as a function of depth \(r\), or equivalently to an exponential number of classes in \(p^r\).
 - The exact pairwise result uses representative translations and cyclic re-pointing.
 - The full-gauge result is a lower bound, not pairwise separation of the displayed normalized family.
-- The encoding corollary applies to injective standalone reconstruction. It does not cover interactive protocols, side access to the original tuple, randomized error, or a certificate for a coarser property.
+- The encoding corollary applies to fixed-length or prefix-free lossless reconstruction. It does not cover arbitrary variable-length codewords, interactive protocols, side access to the original tuple, randomized error, or a certificate for a coarser property.
 - Identical returns imply incompleteness for phase-resolved structure. They do not imply that return-map arguments cannot prove termination or minimality under additional hypotheses.
 - A directed cycle has cyclic, not dihedral, re-pointing symmetry.
 - The polynomial profile is sufficient, not necessarily minimal or canonical.
@@ -84,6 +95,7 @@ Finite checks do not prove the general theorem. They are regression tests for de
 ## Reproducibility record
 
 - Date: 2026-08-30
-- Independent blind lanes: foundations, dynamics, representation
+- Independent blind lanes: foundations, dynamics, representation; a fourth
+  proof audit found and delimited the variable-length encoding defect
 - General theorem checker: dependency-free Python
 - Publication status: external audit requested through the repository issue tracker

@@ -1,14 +1,14 @@
 @page {
   size: Letter;
-  margin: 0.72in 0.78in 0.78in;
+  margin: 0.65in 0.75in;
 }
 
 html {
   color: #111827;
   background: white;
   font-family: "Georgia", "Times New Roman", serif;
-  font-size: 10.5pt;
-  line-height: 1.38;
+  font-size: 10.25pt;
+  line-height: 1.34;
 }
 
 body {
@@ -63,6 +63,16 @@ ol, ul {
 
 li {
   margin: 0 0 0.045in;
+}
+
+#references + ol {
+  margin-top: 0.03in;
+  font-size: 8.8pt;
+  line-height: 1.15;
+}
+
+#references + ol li {
+  margin-bottom: 0.015in;
 }
 
 table {
