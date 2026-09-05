@@ -5,6 +5,13 @@ These exhaustive small cases test definitions and indexing. They are not a
 computer proof of the general theorem.
 """
 
+
+if not __debug__:
+    raise RuntimeError(
+        "Verification requires assertions; rerun without -O, -OO, "
+        "or PYTHONOPTIMIZE."
+    )
+
 from itertools import product
 
 
