@@ -4,7 +4,7 @@
 
 | ID | Title | Area | Status | Central claim |
 |---|---|---|---|---|
-| [AI-MATH-0001](discoveries/AI-MATH-0001/README.md) | Return maps can erase exponential phase information | finite dynamics, p-adic dynamics, transformation monoids | `candidate` | A fixed nonconstant return map has an explicitly constructed exponentially large fiber of inequivalent phase portraits. |
+| [AI-MATH-0001](discoveries/AI-MATH-0001/README.md) | The phase-erasure spectrum | finite dynamics, rooted-tree endomorphisms, transformation monoids | `candidate` | Every truncation depth has an exact compatible-tree identity fiber and a strictly decreasing, explicitly counted family of inequivalent portraits with the same nonconstant returns. |
 
 ## Killed candidates
 

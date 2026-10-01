@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0.0",
+  "discovery_id": "AI-MATH-0001",
+  "as_of": "2026-08-30",
+  "repository_status": "candidate",
+  "status_note": "Proof checking and finite computation are evidence axes, not external expert verification or proof of priority. No claim in this file has completed external specialist review.",
+  "claims": [
+    {
+      "claim_id": "PEF-001",
+      "name": "Zero-subsemigroup lemma for an idempotent",
+      "axes": {
+        "validity": {
+          "status": "proof_checked",
+          "formal_verification": "not_available",
+          "scope": "For an idempotent e in a monoid, K_e = {a : ae = ea = e} is a subsemigroup with zero e, and a cyclic product with one e edge and all other edges in K_e has every marked return e."
+        },
+        "novelty": {
+          "status": "known",
+          "basis": "The maximum zero-subsemigroup characterization is established in the literature on one-sided identity and zero sets.",
+          "prior_art_keys": [
+            "maddox2024"
+          ]
+        },
+        "lifecycle": {
+          "status": "baseline",
+          "external_review": "not_requested_as_a_novel_claim"
+        },
+        "evidence": {
+          "proof": {
+            "status": "checked",
+            "path": "discoveries/AI-MATH-0001/THEOREM.md",
+            "section": "3. The known zero fiber of an idempotent"
+          },
+          "computation": {
+            "status": "not_needed",
+            "limitation": "The argument is an elementary monoid calculation."
+          },
+          "expert_review": "not_recorded"
+        }
+      }
+    },
+    {
+      "claim_id": "PEF-002",
+      "name": "Exact one-digit equal-return phase fiber",
+      "axes": {
+        "validity": {
+          "status": "proof_checked",
+          "formal_verification": "not_available",
+          "scope": "The one-digit retraction fiber has the stated section decomposition and cardinality, and the normalized all-nonconstant portraits are separated under representative translations and cyclic re-pointing."
+        },
+        "novelty": {
+          "status": "candidate_new",
+          "basis": "Search found the compatible-map, idempotent-centralizer, and zero-subsemigroup ingredients, but not this exact compatible-tree count together with the fixed nonconstant return family and translation-gauge separation.",
+          "priority_review": "open"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "external_review": "open"
+        },
+        "evidence": {
+          "proof": {
+            "status": "checked_by_three_blind_ai_lanes",
+            "path": "discoveries/AI-MATH-0001/THEOREM.md",
+            "section": "4. Exact p-adic phase erasure"
+          },
+          "computation": {
+            "status": "computationally_checked",
+            "path": "verification/check_phase_fiber.py",
+            "coverage": "Exhaustive compatible-map and K_E counts at (p,r)=(2,2), plus normalized four-phase return and orbit checks.",
+            "limitation": "Finite regression does not prove the general theorem."
+          },
+          "expert_review": "not_recorded"
+        }
+      }
+    },
+    {
+      "claim_id": "PEF-003",
+      "name": "Full compatible-gauge lower bound",
+      "axes": {
+        "validity": {
+          "status": "proof_checked",
+          "formal_verification": "not_available",
+          "scope": "The normalized one-digit family meets at least the stated number of full compatible-gauge classes, with the stated positive asymptotic regimes."
+        },
+        "novelty": {
+          "status": "candidate_new",
+          "basis": "The general centralizer and wreath-product framework is known; the candidate contribution is the centralizer-aware lower bound for this exact compatible-tree return fiber.",
+          "priority_review": "open"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "external_review": "open"
+        },
+        "evidence": {
+          "proof": {
+            "status": "checked_by_three_blind_ai_lanes",
+            "path": "discoveries/AI-MATH-0001/THEOREM.md",
+            "section": "5. Persistence under full compatible coordinates"
+          },
+          "computation": {
+            "status": "computationally_checked",
+            "path": "verification/check_phase_fiber.py",
+            "coverage": "Small-parameter fiber sizes and the finite identities used by the bound are regression checked.",
+            "limitation": "The checker does not enumerate every full-gauge orbit in the general family; the published result is a lower bound, not an exact orbit classification."
+          },
+          "expert_review": "not_recorded"
+        }
+      }
+    },
+    {
+      "claim_id": "PEF-004a",
+      "name": "Reversible full-gauge holonomy completeness",
+      "axes": {
+        "validity": {
+          "status": "proof_checked",
+          "formal_verification": "not_available",
+          "scope": "For invertible phase maps, full phasewise gauge classes are classified by the conjugacy class of one return product."
+        },
+        "novelty": {
+          "status": "known",
+          "basis": "This is the standard local-system or wreath-product holonomy argument.",
+          "prior_art_keys": [
+            "bernhardtNiemeyerRoberWollenhaupt2021"
+          ]
+        },
+        "lifecycle": {
+          "status": "baseline",
+          "external_review": "not_requested_as_a_novel_claim"
+        },
+        "evidence": {
+          "proof": {
+            "status": "checked",
+            "path": "discoveries/AI-MATH-0001/THEOREM.md",
+            "section": "2. Standard reversible baseline"
+          },
+          "computation": {
+            "status": "not_needed",
+            "limitation": "The coordinate normalization is a direct algebraic argument."
+          },
+          "expert_review": "not_recorded"
+        }
+      }
+    },
+    {
+      "claim_id": "PEF-004b",
+      "name": "Restricted-translation reversible residual",
+      "axes": {
+        "validity": {
+          "status": "proof_checked",
+          "formal_verification": "not_available",
+          "scope": "Identity-return invertible portraits retain the stated lower bound on classes when coordinate changes are restricted to representative translations and cyclic re-pointing."
+        },
+        "novelty": {
+          "status": "candidate_new",
+          "basis": "No priority claim is made for reversible holonomy itself; only the explicit restricted-gauge count remains a candidate contribution.",
+          "priority_review": "open"
+        },
+        "lifecycle": {
+          "status": "supporting_candidate",
+          "external_review": "open"
+        },
+        "evidence": {
+          "proof": {
+            "status": "checked_by_ai_audit",
+            "path": "discoveries/AI-MATH-0001/THEOREM.md",
+            "section": "7. Restricted-gauge reversible residual"
+          },
+          "computation": {
+            "status": "computationally_checked",
+            "path": "verification/check_phase_fiber.py",
+            "coverage": "A smallest invertible identity-return witness is checked against representative translations.",
+            "limitation": "The finite witness is not a proof of the general count."
+          },
+          "expert_review": "not_recorded"
+        }
+      }
+    },
+    {
+      "claim_id": "PEF-005",
+      "name": "Realization above a compatible quotient cycle",
+      "axes": {
+        "validity": {
+          "status": "proof_checked",
+          "formal_verification": "not_available",
+          "scope": "Every prescribed compatible phase tuple occurs as the depth-r section tuple of a compatible lift above an existing quotient cycle."
+        },
+        "novelty": {
+          "status": "candidate_new",
+          "basis": "The construction is elementary and may be a routine section-gluing consequence; no exact prior statement was located, so priority remains explicitly unresolved.",
+          "priority_review": "open"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "external_review": "open"
+        },
+        "evidence": {
+          "proof": {
+            "status": "checked_by_three_blind_ai_lanes",
+            "path": "discoveries/AI-MATH-0001/THEOREM.md",
+            "section": "6. Realization above a quotient cycle"
+          },
+          "computation": {
+            "status": "computationally_checked",
+            "path": "verification/check_phase_fiber.py",
+            "coverage": "Finite compatible section constructions and actual quotient-cycle regimes are regression checked.",
+            "limitation": "An arbitrary abstract cycle length is not asserted to be realizable."
+          },
+          "expert_review": "not_recorded"
+        }
+      }
+    },
+    {
+      "claim_id": "PEF-006",
+      "name": "Finite Hasse profile for bounded-degree polynomial sections",
+      "axes": {
+        "validity": {
+          "status": "proof_checked",
+          "formal_verification": "not_available",
+          "scope": "For polynomials in Z_p[X], a bounded finite Hasse-derivative profile suffices to reconstruct each truncated phase section."
+        },
+        "novelty": {
+          "status": "known",
+          "basis": "The section formula and same-degree closure are established in rooted-tree polynomial literature; the displayed profile is a truncation corollary.",
+          "prior_art_keys": [
+            "ahmedSavchuk2017",
+            "desJardinsZieve2001"
+          ]
+        },
+        "lifecycle": {
+          "status": "known_remedy",
+          "external_review": "not_requested_as_a_novel_claim"
+        },
+        "evidence": {
+          "proof": {
+            "status": "formula_checked",
+            "path": "discoveries/AI-MATH-0001/THEOREM.md",
+            "section": "8. Known algebraic compression remedy"
+          },
+          "computation": {
+            "status": "not_required_for_status",
+            "limitation": "The statement is restricted to integral Hasse coefficients and is not extended to all integer-valued polynomials."
+          },
+          "expert_review": "not_recorded"
+        }
+      }
+    },
+    {
+      "claim_id": "PEF-007",
+      "name": "Multiscale phase-erasure spectrum",
+      "axes": {
+        "validity": {
+          "status": "proof_checked",
+          "formal_verification": "not_available",
+          "scope": "For every retained depth 1 <= k < r, K_{E_k} has the stated direct-product decomposition, exact cardinality, strict filtration, decrement law, equal-return family, and centralizer-aware full-gauge lower bound."
+        },
+        "novelty": {
+          "status": "candidate_new",
+          "basis": "Search found the standard compatible-map, zero-subsemigroup, idempotent-centralizer, and wreath-product ingredients, but no matching exact multiscale compatible-tree spectrum and return-family theorem.",
+          "priority_review": "open"
+        },
+        "lifecycle": {
+          "status": "candidate",
+          "external_review": "open"
+        },
+        "evidence": {
+          "proof": {
+            "status": "checked_by_three_blind_ai_lanes",
+            "path": "discoveries/AI-MATH-0001/THEOREM.md",
+            "section": "4.1 The multiscale phase-erasure spectrum"
+          },
+          "computation": {
+            "status": "computationally_checked",
+            "path": "verification/check_phase_fiber.py",
+            "coverage": "At (p,r)=(2,3), all 16,384 compatible maps are enumerated and every retained depth, identity-fiber count, decrement, and two-phase translation separation is checked.",
+            "limitation": "Finite exhaustive checks are regression evidence only and do not establish the general theorem or novelty."
+          },
+          "expert_review": "open"
+        }
+      }
+    }
+  ]
+}

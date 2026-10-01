@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-08-30",
+  "purpose": "Track proved cross-project inputs without promoting them into AI-MATH-0001 or a Collatz proof.",
+  "entries": [
+    {
+      "evidence_id": "aog-ghost-contact-core-2026-08-30",
+      "source_repository": "Sodelin/Collatz-Conjecture-Work",
+      "source_task": "01a054a4-93fb-7370-943f-d88e1594e421",
+      "lifecycle": "proved_in_isolated_source_task_pending_canonical_collatz_publication",
+      "artifact_path": "lean/CollatzWork/AOGGhostContactCore.lean",
+      "build_command": "lake build CollatzWork.AOGGhostContactCore",
+      "build_report": {
+        "status": "passed",
+        "sorry_ax": false,
+        "printed_axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "claim_groups": {
+        "exactness": [
+          "CollatzWork.ArithmeticOrbitGeometry.DyadicOddAffine.contact_pullback_iff",
+          "CollatzWork.ArithmeticOrbitGeometry.DyadicOddAffine.exactContact_pullback_iff"
+        ],
+        "observation_transport": [
+          "CollatzWork.ArithmeticOrbitGeometry.OddCenter.contact_switch",
+          "CollatzWork.ArithmeticOrbitGeometry.OddCenter.recharge_contact_transport_explained",
+          "CollatzWork.ArithmeticOrbitGeometry.OddCenter.contactAtLeast_one_iff_parity"
+        ],
+        "progress_obstruction": [
+          "CollatzWork.ArithmeticOrbitGeometry.OddCenter.unitCenter_contact_recharge_family",
+          "CollatzWork.ArithmeticOrbitGeometry.OddCenter.unitCenter_contact_not_stepwise_nonincreasing",
+          "CollatzWork.ArithmeticOrbitGeometry.OddCenter.fixedCenter_contact_not_stepwise_nonincreasing"
+        ]
+      },
+      "exact_scope": "Affine pullback transports dyadic contact exactly when the center is transported. The source also proves an exact contact-at-least-one/parity equivalence. For the fixed unit center, a parametric family of genuine once-accelerated Collatz steps recharges contact from zero to an arbitrary prescribed finite depth; the stronger fixed-center theorem records that this contact cannot be a stepwise nonincreasing rank.",
+      "non_implications": [
+        "No return-only completeness theorem is asserted.",
+        "No global Collatz rank or well-founded trace is constructed.",
+        "The result is not a Collatz convergence proof or disproof.",
+        "Publication in the canonical Collatz repository is tracked separately from this evidence record."
+      ]
+    }
+  ]
+}

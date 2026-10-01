@@ -13,6 +13,7 @@ if not __debug__:
     )
 
 from itertools import product
+from math import factorial
 
 
 def compose(left, right):
@@ -22,6 +23,13 @@ def compose(left, right):
 
 def identity(size):
     return tuple(range(size))
+
+
+def inverse(permutation):
+    result = [0] * len(permutation)
+    for source, target in enumerate(permutation):
+        result[target] = source
+    return tuple(result)
 
 
 def is_compatible(mapping, p, r):
@@ -39,16 +47,38 @@ def is_compatible(mapping, p, r):
 
 
 def all_compatible_maps(p, r):
-    size = p**r
-    return [
-        mapping
-        for mapping in product(range(size), repeat=size)
-        if is_compatible(mapping, p, r)
-    ]
+    """Enumerate compatible maps by adding one output digit at a time."""
+    maps = [(0,)]
+    previous_size = 1
+    for depth in range(1, r + 1):
+        size = p**depth
+        lifted = []
+        for base in maps:
+            for top_digits in product(range(p), repeat=size):
+                lifted.append(
+                    tuple(
+                        base[x % previous_size]
+                        + previous_size * top_digits[x]
+                        for x in range(size)
+                    )
+                )
+        maps = lifted
+        previous_size = size
+    return maps
 
 
-def low_projection(p, r):
-    return tuple(x % p for x in range(p**r))
+def low_projection(p, r, retained_depth=1):
+    if not 1 <= retained_depth <= r:
+        raise ValueError("retained depth must lie between 1 and r")
+    modulus = p**retained_depth
+    return tuple(x % modulus for x in range(p**r))
+
+
+def hidden_exponent(p, r, retained_depth):
+    """Base-p logarithm of the absorbing retraction monoid size."""
+    remaining_depth = r - retained_depth
+    tail_sum = sum(p**j for j in range(1, remaining_depth + 1))
+    return p**retained_depth * (tail_sum - remaining_depth)
 
 
 def cyclic_return(portrait, start):
@@ -76,6 +106,25 @@ def canonical_translation_rotation(portrait):
         for shifts in product(range(size), repeat=phases):
             changed = tuple(
                 translated(rotated[i], shifts[i], shifts[(i + 1) % phases])
+                for i in range(phases)
+            )
+            candidates.append(changed)
+    return min(candidates)
+
+
+def canonical_full_gauge_rotation(portrait, gauges):
+    """Canonical representative under compatible phase gauges and rotation."""
+    phases = len(portrait)
+    inverses = {gauge: inverse(gauge) for gauge in gauges}
+    candidates = []
+    for rotation in range(phases):
+        rotated = portrait[rotation:] + portrait[:rotation]
+        for coordinates in product(gauges, repeat=phases):
+            changed = tuple(
+                compose(
+                    inverses[coordinates[(i + 1) % phases]],
+                    compose(rotated[i], coordinates[i]),
+                )
                 for i in range(phases)
             )
             candidates.append(changed)
@@ -177,7 +226,93 @@ def check_exact_family():
         canonical_translation_rotation(portrait) for portrait in family
     }
     assert len(orbit_representatives) == len(family)
-    return len(maps), len(stabilizer), len(family)
+
+    gauges = [mapping for mapping in maps if len(set(mapping)) == len(mapping)]
+    full_gauge_representatives = {
+        canonical_full_gauge_rotation(portrait, gauges) for portrait in family
+    }
+    centralizer = [
+        gauge
+        for gauge in gauges
+        if compose(gauge, projection) == compose(projection, gauge)
+    ]
+    assert len(gauges) == 8
+    assert len(centralizer) == 2
+    lower_bound = (len(family) + len(centralizer) ** phases - 1) // (
+        len(centralizer) ** phases
+    )
+    assert len(full_gauge_representatives) >= lower_bound == 2
+    return (
+        len(maps),
+        len(stabilizer),
+        len(family),
+        len(centralizer),
+        len(full_gauge_representatives),
+    )
+
+
+def check_multiscale_spectrum():
+    """Exhaustively check every retained depth for X_3 over p=2."""
+    p, r, phases = 2, 3, 2
+    maps = all_compatible_maps(p, r)
+    expected_all = p ** sum(p**j for j in range(1, r + 1))
+    assert len(maps) == expected_all == 16384
+    assert all(is_compatible(mapping, p, r) for mapping in maps)
+    gauges = [mapping for mapping in maps if len(set(mapping)) == len(mapping)]
+    assert len(gauges) == 128
+
+    profile = []
+    for retained_depth in range(1, r + 1):
+        projection = low_projection(p, r, retained_depth)
+        stabilizer = [
+            mapping
+            for mapping in maps
+            if compose(mapping, projection) == projection
+            and compose(projection, mapping) == projection
+        ]
+        exponent = hidden_exponent(p, r, retained_depth)
+        expected_k = p**exponent
+        assert len(stabilizer) == expected_k
+        profile.append((retained_depth, exponent, len(stabilizer)))
+
+        centralizer = [
+            gauge
+            for gauge in gauges
+            if compose(gauge, projection) == compose(projection, gauge)
+        ]
+        remaining_depth = r - retained_depth
+        internal_nodes = lambda depth: (p**depth - 1) // (p - 1)
+        group_size = lambda depth: factorial(p) ** internal_nodes(depth)
+        expected_centralizer = group_size(retained_depth) * (
+            group_size(remaining_depth) // p**remaining_depth
+        ) ** (p**retained_depth)
+        assert len(centralizer) == expected_centralizer
+
+        if retained_depth == r:
+            assert stabilizer == [projection]
+            continue
+
+        choices = [mapping for mapping in stabilizer if mapping != projection]
+        family = [(mapping, projection) for mapping in choices]
+        assert len(family) == (expected_k - 1) ** (phases - 1)
+        for portrait in family:
+            assert all(len(set(edge)) > 1 for edge in portrait)
+            assert all(
+                cyclic_return(portrait, i) == projection
+                for i in range(phases)
+            )
+        orbit_representatives = {
+            canonical_translation_rotation(portrait) for portrait in family
+        }
+        assert len(orbit_representatives) == len(family)
+
+    for retained_depth in range(1, r):
+        left = hidden_exponent(p, r, retained_depth)
+        right = hidden_exponent(p, r, retained_depth + 1)
+        assert left - right == (
+            p**retained_depth * (p - 1) * (r - retained_depth)
+        )
+    return len(maps), tuple(profile)
 
 
 def check_mod8_witness():
@@ -210,13 +345,24 @@ def check_reversible_witness():
 
 
 def main():
-    all_count, stabilizer_count, family_count = check_exact_family()
+    (
+        all_count,
+        stabilizer_count,
+        family_count,
+        centralizer_count,
+        full_gauge_class_count,
+    ) = check_exact_family()
+    multiscale_count, multiscale_profile = check_multiscale_spectrum()
     f_sections, g_sections = check_mod8_witness()
     check_reversible_witness()
     print("PASS AI-MATH-0001 finite checks")
     print(f"compatible maps (p=2,r=2): {all_count}")
-    print(f"absorbing bi-stabilizer K_E: {stabilizer_count}")
+    print(f"compatible identity fiber K_E: {stabilizer_count}")
     print(f"distinct equal-return 4-phase portraits: {family_count}")
+    print(f"centralizer of E (p=2,r=2): {centralizer_count}")
+    print(f"exact full-gauge classes in the 27-member family: {full_gauge_class_count}")
+    print(f"compatible maps (p=2,r=3): {multiscale_count}")
+    print(f"multiscale profile (k, H(k), |K_Ek|): {multiscale_profile}")
     print(f"mod-8 phase tuples: f={f_sections}, g={g_sections}")
 
 
